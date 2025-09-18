@@ -1,7 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -26,7 +25,8 @@ import {
   AlertDescription,
   AlertTitle,
 } from '@/components/ui/alert';
-import { Skeleton } from '../ui/skeleton';
+import { Skeleton } from '@/components/ui/skeleton';
+import DashboardHeader from '@/components/dashboard/header';
 
 const initialState: PredictionState = {};
 
@@ -98,40 +98,49 @@ function PredictionResult({ state }: { state: PredictionState }) {
   return null;
 }
 
-export default function AbsencePrediction() {
-  const [state, formAction] = useActionState(getAbsencePrediction, initialState);
+export default function AbsencePredictionPage() {
+  const [state, formAction] = useActionState(
+    getAbsencePrediction,
+    initialState
+  );
 
   return (
-    <Card>
-      <form action={formAction}>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Wand2 className="h-5 w-5" />
-            Absence Prediction
-          </CardTitle>
-          <CardDescription>
-            Use AI to predict potential student absences.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Select name="studentId" required>
-            <SelectTrigger>
-              <SelectValue placeholder="Select a student" />
-            </SelectTrigger>
-            <SelectContent>
-              {allStudents.map((student) => (
-                <SelectItem key={student.id} value={student.id}>
-                  {student.name} - {student.id}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </CardContent>
-        <CardFooter className="flex justify-end">
-          <SubmitButton />
-        </CardFooter>
-        <PredictionResult state={state} />
-      </form>
-    </Card>
+    <div className="flex h-svh flex-col">
+      <DashboardHeader />
+      <main className="flex-1 overflow-y-auto p-4 md:p-8">
+        <Card>
+          <form action={formAction}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Wand2 className="h-5 w-5" />
+                Absence Prediction
+              </CardTitle>
+              <CardDescription>
+                Use AI to predict potential student absences. Select a student
+                to get started.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Select name="studentId" required>
+                <SelectTrigger className="max-w-md">
+                  <SelectValue placeholder="Select a student" />
+                </SelectTrigger>
+                <SelectContent>
+                  {allStudents.map((student) => (
+                    <SelectItem key={student.id} value={student.id}>
+                      {student.name} - {student.id}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </CardContent>
+            <CardFooter className="flex justify-end">
+              <SubmitButton />
+            </CardFooter>
+            <PredictionResult state={state} />
+          </form>
+        </Card>
+      </main>
+    </div>
   );
 }

@@ -15,7 +15,6 @@ export default function DashboardPage() {
             <AttendanceTable />
           </div>
           <div className="space-y-8">
-            <AbsencePrediction />
             <NotificationsPanel />
           </div>
         </div>

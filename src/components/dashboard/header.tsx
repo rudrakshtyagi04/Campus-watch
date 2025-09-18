@@ -16,9 +16,11 @@ import { Input } from '../ui/input';
 import { usePathname } from 'next/navigation';
 
 function getTitleFromPathname(pathname: string) {
-    if (pathname.startsWith('/dashboard')) return 'Dashboard';
-    if (pathname.startsWith('/settings')) return 'Settings';
-    return 'Campus Watch';
+  if (pathname.startsWith('/dashboard')) return 'Dashboard';
+  if (pathname.startsWith('/settings')) return 'Settings';
+  if (pathname.startsWith('/class')) return 'Take Attendance';
+  if (pathname.startsWith('/predict-absences')) return 'Predict Absences';
+  return 'Campus Watch';
 }
 
 export default function DashboardHeader() {
