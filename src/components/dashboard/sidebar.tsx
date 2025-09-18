@@ -7,6 +7,7 @@ import {
   School,
   Camera,
   Wand2,
+  QrCode,
 } from 'lucide-react';
 import {
   SidebarContent,
@@ -24,6 +25,7 @@ export function DashboardSidebar() {
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/class/CS101/attendance', label: 'Take Attendance', icon: Camera },
     { href: '/predict-absences', label: 'Predict Absences', icon: Wand2 },
+    { href: '/qr-code', label: 'QR Code Attendance', icon: QrCode },
   ];
 
   return (

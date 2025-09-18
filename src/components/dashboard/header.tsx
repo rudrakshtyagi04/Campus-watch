@@ -20,6 +20,7 @@ function getTitleFromPathname(pathname: string) {
   if (pathname.startsWith('/settings')) return 'Settings';
   if (pathname.startsWith('/class')) return 'Take Attendance';
   if (pathname.startsWith('/predict-absences')) return 'Predict Absences';
+  if (pathname.startsWith('/qr-code')) return 'QR Code Attendance';
   return 'Campus Watch';
 }
 
