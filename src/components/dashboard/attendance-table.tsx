@@ -26,7 +26,7 @@ import {
 import { FileDown, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { classes } from '@/lib/data';
 import type { AttendanceStatus } from '@/lib/types';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 const statusConfig: {
   [key in AttendanceStatus]: {
@@ -47,6 +47,40 @@ const statusConfig: {
 const today = new Date().toISOString().split('T')[0];
 
 export default function AttendanceTable() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+
+  if (!mounted) {
+    return (
+    <Card>
+      <CardHeader className="flex flex-row items-center gap-4">
+        <div className="flex-1">
+          <CardTitle>Today's Attendance</CardTitle>
+          <CardDescription>
+            Live attendance status for classes in session.
+          </CardDescription>
+        </div>
+        <Button size="sm" variant="outline">
+          <FileDown className="mr-2 h-4 w-4" />
+          Export CSV
+        </Button>
+      </CardHeader>
+      <CardContent>
+        <div className="animate-pulse">
+            <div className="h-10 bg-muted rounded-md w-full mb-4"></div>
+            <div className="space-y-2">
+                <div className="h-12 bg-muted rounded-md w-full"></div>
+                <div className="h-12 bg-muted rounded-md w-full"></div>
+                <div className="h-12 bg-muted rounded-md w-full"></div>
+                <div className="h-12 bg-muted rounded-md w-full"></div>
+            </div>
+        </div>
+      </CardContent>
+    </Card>
+    )
+  }
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center gap-4">

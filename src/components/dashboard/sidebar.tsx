@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Settings, School } from 'lucide-react';
+import { LayoutDashboard, Settings, School, Camera } from 'lucide-react';
 import {
   SidebarContent,
   SidebarHeader,
@@ -14,7 +14,10 @@ import {
 export function DashboardSidebar() {
   const pathname = usePathname();
 
-  const menuItems = [{ href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard }];
+  const menuItems = [
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/class/CS101/attendance', label: 'Take Attendance', icon: Camera },
+  ];
 
   return (
     <>

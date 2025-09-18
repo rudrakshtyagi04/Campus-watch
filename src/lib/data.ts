@@ -1,4 +1,5 @@
 import type { Class, Student, Notification } from './types';
+import { nanoid } from 'nanoid';
 
 const today = new Date().toISOString().split('T')[0];
 
@@ -9,18 +10,21 @@ const studentNames = [
 ];
 
 // Simple pseudo-random number generator to ensure consistent data between server and client
-let seed = 1;
-function pseudoRandom() {
-  const x = Math.sin(seed++) * 10000;
-  return x - Math.floor(x);
+function createPseudoRandom(seed: number) {
+  let currentSeed = seed;
+  return function() {
+    const x = Math.sin(currentSeed++) * 10000;
+    return x - Math.floor(x);
+  }
 }
 
-const students: Student[] = Array.from({ length: 15 }, (_, i) => {
+const students: Student[] = studentNames.map((name, i) => {
+  const pseudoRandom = createPseudoRandom(i + 1);
   const present = pseudoRandom() > 0.2;
   const late = present && pseudoRandom() > 0.8;
   return {
     id: `CW-S${1001 + i}`,
-    name: studentNames[i],
+    name: name,
     avatarUrl: `https://picsum.photos/seed/student${i + 1}/40/40`,
     attendance: {
       [today]: late ? 'late' : present ? 'present' : 'absent',
