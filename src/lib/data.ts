@@ -8,9 +8,16 @@ const studentNames = [
   'William Hernandez', 'Mia Lopez', 'Benjamin Gonzalez', 'Charlotte Wilson', 'Lucas Anderson'
 ];
 
+// Simple pseudo-random number generator to ensure consistent data between server and client
+let seed = 1;
+function pseudoRandom() {
+  const x = Math.sin(seed++) * 10000;
+  return x - Math.floor(x);
+}
+
 const students: Student[] = Array.from({ length: 15 }, (_, i) => {
-  const present = Math.random() > 0.2;
-  const late = present && Math.random() > 0.8;
+  const present = pseudoRandom() > 0.2;
+  const late = present && pseudoRandom() > 0.8;
   return {
     id: `CW-S${1001 + i}`,
     name: studentNames[i],
