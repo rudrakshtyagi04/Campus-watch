@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -98,7 +99,7 @@ function PredictionResult({ state }: { state: PredictionState }) {
 }
 
 export default function AbsencePrediction() {
-  const [state, formAction] = useFormState(getAbsencePrediction, initialState);
+  const [state, formAction] = useActionState(getAbsencePrediction, initialState);
 
   return (
     <Card>
