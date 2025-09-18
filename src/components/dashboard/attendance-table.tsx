@@ -27,6 +27,8 @@ import { FileDown, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { classes } from '@/lib/data';
 import type { AttendanceStatus } from '@/lib/types';
 import React, { useEffect, useState } from 'react';
+import { DatePicker } from '../ui/date-picker';
+import { format } from 'date-fns';
 
 const statusConfig: {
   [key in AttendanceStatus]: {
@@ -44,11 +46,12 @@ const statusConfig: {
   absent: { variant: 'destructive', icon: XCircle, label: 'Absent' },
 };
 
-const today = new Date().toISOString().split('T')[0];
-
 export default function AttendanceTable() {
   const [mounted, setMounted] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   useEffect(() => setMounted(true), []);
+
+  const selectedDateString = selectedDate ? format(selectedDate, 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd');
 
 
   if (!mounted) {
@@ -56,11 +59,12 @@ export default function AttendanceTable() {
     <Card>
       <CardHeader className="flex flex-row items-center gap-4">
         <div className="flex-1">
-          <CardTitle>Today's Attendance</CardTitle>
+          <CardTitle>Attendance</CardTitle>
           <CardDescription>
             Live attendance status for classes in session.
           </CardDescription>
         </div>
+        <DatePicker date={selectedDate} setDate={setSelectedDate} />
         <Button size="sm" variant="outline">
           <FileDown className="mr-2 h-4 w-4" />
           Export CSV
@@ -83,17 +87,20 @@ export default function AttendanceTable() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center gap-4">
+      <CardHeader className="flex flex-col md:flex-row items-start md:items-center gap-4">
         <div className="flex-1">
-          <CardTitle>Today's Attendance</CardTitle>
+          <CardTitle>Attendance</CardTitle>
           <CardDescription>
-            Live attendance status for classes in session.
+            Attendance status for your classes.
           </CardDescription>
         </div>
-        <Button size="sm" variant="outline">
-          <FileDown className="mr-2 h-4 w-4" />
-          Export CSV
-        </Button>
+        <div className='flex items-center gap-2'>
+            <DatePicker date={selectedDate} setDate={setSelectedDate} />
+            <Button size="sm" variant="outline">
+            <FileDown className="mr-2 h-4 w-4" />
+            Export CSV
+            </Button>
+        </div>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue={classes[0].id}>
@@ -116,7 +123,7 @@ export default function AttendanceTable() {
                 </TableHeader>
                 <TableBody>
                   {c.students.map((student) => {
-                    const status = student.attendance[today] || 'absent';
+                    const status = student.attendance[selectedDateString] || 'absent';
                     const config = statusConfig[status];
                     return (
                       <TableRow key={student.id}>
